@@ -24,7 +24,7 @@ export function ThemeSwitcher() {
 
   return (
     <div
-      className='flex items-center rounded-full border border-border bg-muted/40 p-0.5'
+      className='theme-switcher flex items-center rounded-full border border-border bg-muted/40 p-0.5'
       role='group'
       aria-label='Theme'
     >

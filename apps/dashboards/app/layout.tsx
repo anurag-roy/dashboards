@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Dashboards | Four Product Demos',
+    default: 'Dashboard Templates | Dashboards',
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.url,
-    title: 'Dashboards | Four Product Demos',
+    title: 'Dashboard Templates | Dashboards',
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Dashboards product demos' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dashboards | Four Product Demos',
+    title: 'Dashboard Templates | Dashboards',
     description: siteConfig.description,
     images: ['/opengraph-image'],
   },

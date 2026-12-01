@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Dashboards',
   url: 'https://dashboards.anuragroy.dev',
   description:
-    'Explore four focused dashboard products for SaaS operations, expense review, customer support, and AI observability.',
+    'Four dashboard templates for usage and billing, expense reporting, customer support, and AI monitoring. Explore each demo with sample data.',
   baseLinks: {
     home: '/',
     orbit: 'https://orbit.anuragroy.dev',
