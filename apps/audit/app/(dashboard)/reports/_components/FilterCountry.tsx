@@ -74,10 +74,12 @@ export function FilterCountry({ selectedCountries, onCountriesChange }: FilterCo
       <Input
         value={searchTerm}
         onChange={(event) => setSearchTerm(event.target.value)}
+        type='search'
+        enterKeyHint='search'
         placeholder='Search continent or country'
       />
 
-      <div className='max-h-72 space-y-4 overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+      <div className='max-h-72 space-y-4 overflow-y-auto overscroll-y-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
         {filteredLocations.length === 0 ? (
           <p className='text-sm text-muted-foreground'>No matching location.</p>
         ) : (
@@ -170,12 +172,12 @@ export function FilterCountry({ selectedCountries, onCountriesChange }: FilterCo
           <DrawerTrigger id='location-filter' asChild>
             {trigger}
           </DrawerTrigger>
-          <DrawerContent className='max-h-[90svh]'>
+          <DrawerContent>
             <DrawerHeader className='text-left'>
               <DrawerTitle>Locations</DrawerTitle>
               <DrawerDescription>Select the countries included in this report.</DrawerDescription>
             </DrawerHeader>
-            <div className='grid gap-3 overflow-y-auto px-4 pb-4'>{locationControls}</div>
+            <div className='grid gap-3 overflow-y-auto overscroll-y-contain px-4 pb-4'>{locationControls}</div>
             <DrawerFooter className='border-t border-border/70'>
               <Button
                 variant='secondary'

@@ -90,6 +90,8 @@ export function ModelMultiSelect({
             <Input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
+              type='search'
+              enterKeyHint='search'
               placeholder='Search provider or model'
             />
             {maxSelected ? (

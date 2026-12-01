@@ -121,7 +121,7 @@ function TraceContent({ trace }: { trace: Trace }) {
   const promptPct = totalTokens > 0 ? Math.round((trace.promptTokens / totalTokens) * 100) : 0;
 
   return (
-    <div className='overflow-y-auto px-4 pb-6 md:px-0 md:pb-0'>
+    <div className='overflow-y-auto overscroll-y-contain px-4 pb-6 md:overflow-visible md:px-0 md:pb-0'>
       <div className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
         <MetaItem label='Project' value={trace.project} />
         <MetaItem label='Environment' value={trace.environment} />
@@ -214,7 +214,7 @@ export function TraceDetails({ trace, open, onOpenChange }: TraceDetailsProps) {
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className='max-h-[85vh] max-w-3xl overflow-y-auto sm:max-w-3xl'>
+        <DialogContent className='max-w-3xl [--dialog-max-height:85dvh] sm:max-w-3xl'>
           <DialogHeader>
             <div className='flex flex-wrap items-center gap-3 pr-8'>
               <div className='flex items-center gap-1.5'>
@@ -239,7 +239,7 @@ export function TraceDetails({ trace, open, onOpenChange }: TraceDetailsProps) {
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className='mx-auto max-h-[85vh] max-w-2xl'>
+      <DrawerContent className='mx-auto max-w-2xl [--drawer-max-height:85dvh]'>
         <DrawerHeader className='text-left'>
           <div className='flex flex-wrap items-center gap-3 pr-10'>
             <div className='flex items-center gap-1.5'>

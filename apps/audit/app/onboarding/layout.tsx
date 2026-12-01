@@ -52,7 +52,7 @@ export default function OnboardingLayout({
 
   return (
     <>
-      <header className='fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-2 border-b border-border bg-background/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:justify-start md:px-6'>
+      <header className='fixed inset-x-0 top-0 z-50 flex h-(--mobile-header-height) items-center justify-between gap-2 border-b border-border bg-background/95 pt-(--safe-area-top) pr-[calc(var(--header-padding)+var(--safe-area-right))] pl-[calc(var(--header-padding)+var(--safe-area-left))] backdrop-blur [--header-padding:0.75rem] supports-[backdrop-filter]:bg-background/80 sm:[--header-padding:1rem] md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:justify-start md:[--header-padding:1.5rem]'>
         <div className='hidden min-w-0 md:block' aria-hidden='true' />
         <div className='flex justify-start md:justify-center'>
           <StepProgress steps={steps} />
@@ -72,7 +72,9 @@ export default function OnboardingLayout({
         </div>
       </header>
 
-      <main className='mx-auto mt-24 mb-12 w-full max-w-2xl px-4 pb-28 sm:px-6 md:pb-0'>{children}</main>
+      <main className='mx-auto mt-[calc(6rem+var(--safe-area-top))] mb-12 w-full max-w-2xl px-4 pb-28 sm:px-6 md:pb-0'>
+        {children}
+      </main>
     </>
   );
 }

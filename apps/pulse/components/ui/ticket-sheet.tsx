@@ -461,14 +461,14 @@ export function TicketSheet({ open, onOpenChange }: TicketSheetProps) {
   if (!isDesktop) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={false}>
-        <DrawerContent className='data-[vaul-drawer-direction=bottom]:max-h-[90svh]'>
+        <DrawerContent>
           <DrawerHeader className='shrink-0'>
             <DrawerTitle>{title}</DrawerTitle>
             <DrawerDescription>{description}</DrawerDescription>
           </DrawerHeader>
           <div
             ref={scrollRef}
-            className='min-h-0 flex-1 overflow-y-auto px-4 py-2'
+            className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 py-2'
             onFocusCapture={(event) => keepFocusedFieldVisible(event, scrollRef)}
           >
             <div style={keyboardInset > 0 ? { paddingBottom: keyboardInset + 24 } : undefined}>
@@ -490,13 +490,13 @@ export function TicketSheet({ open, onOpenChange }: TicketSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side='right' showCloseButton className='w-full gap-0 p-0 data-[side=right]:sm:max-w-xl'>
+      <SheetContent side='right' showCloseButton className='w-full gap-0 data-[side=right]:sm:max-w-xl'>
         <div className='flex min-h-0 flex-1 flex-col'>
           <SheetHeader className='border-b border-border'>
             <SheetTitle>{title}</SheetTitle>
             <SheetDescription>{description}</SheetDescription>
           </SheetHeader>
-          <div ref={scrollRef} className='flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-6'>
+          <div ref={scrollRef} className='flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-6 py-6'>
             {content}
           </div>
         </div>

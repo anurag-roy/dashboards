@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import '@workspace/ui/globals.css';
@@ -7,6 +7,7 @@ import { MobileSidebarHeader, Sidebar } from '@/components/ui/navigation/sidebar
 import { ThemeProvider } from '@workspace/ui/components/theme-provider';
 import { SidebarInset, SidebarProvider } from '@workspace/ui/components/sidebar';
 import { cn } from '@workspace/ui/lib/utils';
+import { mobileViewport } from '@workspace/ui/lib/mobile-viewport';
 import { Toaster } from '@workspace/ui/components/sonner';
 import { TooltipProvider } from '@workspace/ui/components/tooltip';
 
@@ -15,6 +16,8 @@ const fontMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
 });
+
+export const viewport: Viewport = mobileViewport;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -57,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' className='mobile-app' suppressHydrationWarning>
       <body
         className={cn(
           'theme-orbit overflow-y-scroll scroll-auto antialiased selection:bg-primary/20 selection:text-primary',
@@ -67,13 +70,13 @@ export default function RootLayout({
         )}
         suppressHydrationWarning
       >
-        <ThemeProvider>
+        <ThemeProvider syncThemeColor>
           <TooltipProvider delay={0}>
             <SidebarProvider>
               <Sidebar />
               <SidebarInset>
                 <MobileSidebarHeader />
-                <div className='mx-auto w-full max-w-7xl'>{children}</div>
+                <div className='mx-auto w-full max-w-7xl md:pt-(--safe-area-top)'>{children}</div>
               </SidebarInset>
             </SidebarProvider>
             <Toaster />

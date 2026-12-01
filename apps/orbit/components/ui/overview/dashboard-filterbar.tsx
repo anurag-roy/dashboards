@@ -94,7 +94,7 @@ export function Filterbar({
   );
 
   const chartOptions = (
-    <div className={cn('grid grid-cols-1 gap-5 overflow-y-auto md:grid-cols-2 2xl:grid-cols-3')}>
+    <div className={cn('grid grid-cols-1 gap-5 overflow-y-auto overscroll-y-contain md:grid-cols-2 2xl:grid-cols-3')}>
       {categories.map((category) => (
         <Label
           htmlFor={category.title}
@@ -155,14 +155,14 @@ export function Filterbar({
       {isDesktop ? (
         <Dialog>
           <DialogTrigger render={trigger} />
-          <DialogContent className='!max-w-[95vw] gap-4 sm:!max-w-6xl' showCloseButton>
+          <DialogContent className='gap-4 sm:max-w-6xl' showCloseButton>
             <DialogHeader>
               <DialogTitle>Customise overview charts</DialogTitle>
               <DialogDescription className='sr-only'>
                 Add or remove the charts for the overview panel.
               </DialogDescription>
             </DialogHeader>
-            <div className='mt-2 max-h-[70vh] overflow-y-auto'>{chartOptions}</div>
+            <div className='mt-2 max-h-[70dvh] overflow-y-auto overscroll-y-contain'>{chartOptions}</div>
             <DialogFooter className='mt-2'>
               <DialogClose
                 render={<Button className='mt-2 w-full sm:mt-0 sm:w-fit' variant='secondary' type='button' />}
@@ -178,12 +178,12 @@ export function Filterbar({
       ) : (
         <Drawer>
           <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-          <DrawerContent className='max-h-[90svh]'>
+          <DrawerContent>
             <DrawerHeader className='text-left'>
               <DrawerTitle>Customise overview charts</DrawerTitle>
               <DrawerDescription>Add or remove the charts for the overview panel.</DrawerDescription>
             </DrawerHeader>
-            <div className='overflow-y-auto px-4 pb-4'>{chartOptions}</div>
+            <div className='overflow-y-auto overscroll-y-contain px-4 pb-4'>{chartOptions}</div>
             <DrawerFooter className='border-t border-border/70'>
               <DrawerClose asChild>
                 <Button type='button' variant='secondary'>

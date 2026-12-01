@@ -51,6 +51,7 @@ export function Filterbar<TData>({ table }: DataTableToolbarProps<TData>) {
         {table.getColumn('owner')?.getIsVisible() && (
           <Input
             type='search'
+            enterKeyHint='search'
             placeholder='Search by owner...'
             value={searchTerm}
             onChange={handleSearchChange}

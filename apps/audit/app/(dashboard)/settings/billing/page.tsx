@@ -136,8 +136,9 @@ function AddCardOverlay() {
   return (
     <Drawer>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-      <DrawerContent className='max-h-[90svh]'>
+      <DrawerContent>
         <form
+          className='flex min-h-0 flex-col'
           onSubmit={(event) => {
             event.preventDefault();
           }}
@@ -146,7 +147,7 @@ function AddCardOverlay() {
             <DrawerTitle>Add payment card</DrawerTitle>
             <DrawerDescription>Enter card details to add a new payment method.</DrawerDescription>
           </DrawerHeader>
-          <div className='overflow-y-auto px-4 pb-4'>
+          <div className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-4'>
             <AddCardFields idPrefix={`${id}-mobile`} />
           </div>
           <DrawerFooter className='border-t border-border/70'>

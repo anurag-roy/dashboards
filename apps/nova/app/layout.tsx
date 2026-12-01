@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import '@workspace/ui/globals.css';
@@ -6,12 +6,15 @@ import { siteConfig } from '@/app/siteConfig';
 import { ThemeProvider, ThemeHotkey } from '@workspace/ui/components/theme-provider';
 import { TooltipProvider } from '@workspace/ui/components/tooltip';
 import { cn } from '@workspace/ui/lib/utils';
+import { mobileViewport } from '@workspace/ui/lib/mobile-viewport';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
 });
+
+export const viewport: Viewport = mobileViewport;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' className='mobile-app' suppressHydrationWarning>
       <body
         className={cn(
           'theme-nova overflow-y-scroll scroll-auto bg-background antialiased selection:bg-primary/20 selection:text-primary',
@@ -64,7 +67,7 @@ export default function RootLayout({
         )}
         suppressHydrationWarning
       >
-        <ThemeProvider>
+        <ThemeProvider syncThemeColor>
           <ThemeHotkey />
           <TooltipProvider delay={0}>{children}</TooltipProvider>
         </ThemeProvider>

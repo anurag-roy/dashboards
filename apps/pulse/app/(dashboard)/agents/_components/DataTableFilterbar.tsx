@@ -52,6 +52,7 @@ export function DataTableFilterbar({
           ref={searchInputRef}
           className='h-9 w-full sm:w-96'
           type='search'
+          enterKeyHint='search'
           placeholder='Search agents...'
           value={searchTerm ?? ''}
           onChange={handleSearchChange}

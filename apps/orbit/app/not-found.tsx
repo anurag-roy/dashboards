@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className='flex h-screen flex-col items-center justify-center bg-background px-4'>
+    <div className='flex min-h-[calc(var(--app-content-height)-var(--mobile-header-height))] flex-col items-center justify-center bg-background px-4 py-4 md:min-h-(--app-content-height)'>
       <Link href={siteConfig.baseLinks.home} className='text-primary'>
         <span className='sr-only'>Home</span>
         <Database className='mt-6 h-10 w-10' aria-hidden='true' />

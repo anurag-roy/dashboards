@@ -176,13 +176,13 @@ export function ModalAddUser({ children, onInvite }: ModalAddUserProps) {
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-      <DrawerContent className='max-h-[90svh]'>
+      <DrawerContent>
         <form className='contents' onSubmit={handleSubmit}>
           <DrawerHeader className='text-left'>
             <DrawerTitle>Invite people to your workspace</DrawerTitle>
             <DrawerDescription>On the free plan, you can add up to 10 users to each workspace.</DrawerDescription>
           </DrawerHeader>
-          <div className='overflow-y-auto px-4 pb-4'>
+          <div className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-4'>
             <InviteFields
               idPrefix={`${id}-mobile`}
               email={email}

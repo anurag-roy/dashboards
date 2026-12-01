@@ -83,22 +83,25 @@ export default function UsersPage() {
         </div>
         <ul role='list' className='mt-6 divide-y divide-border'>
           {members.map((user) => (
-            <li key={user.name} className='flex items-center justify-between gap-x-6 py-2.5'>
-              <div className='flex items-center gap-x-4 truncate'>
+            <li
+              key={user.name}
+              className='flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6 sm:py-2.5'
+            >
+              <div className='flex min-w-0 items-center gap-x-4'>
                 <DashboardAvatar seed={user.name} className='hidden size-9 sm:inline-flex' />
-                <div className='truncate'>
-                  <p className='truncate text-sm font-medium text-foreground'>{user.name}</p>
-                  <p className='truncate text-xs text-muted-foreground'>{user.email}</p>
+                <div className='min-w-0 wrap-anywhere'>
+                  <p className='text-sm font-medium text-foreground'>{user.name}</p>
+                  <p className='text-xs text-muted-foreground'>{user.email}</p>
                 </div>
               </div>
-              <div className='flex items-center gap-2'>
+              <div className='flex min-w-0 shrink-0 items-center gap-2'>
                 {user.role === 'admin' ? (
                   <Tooltip>
                     <TooltipTrigger
                       render={
                         <div className='inline-flex w-full min-w-0 sm:w-auto'>
                           <Select value={memberRoles[user.name] ?? user.role} disabled items={roles}>
-                            <SelectTrigger className='w-36'>
+                            <SelectTrigger className='w-full sm:w-36'>
                               <SelectValue placeholder='Select' />
                             </SelectTrigger>
                             <SelectContent align='end'>
@@ -133,7 +136,7 @@ export default function UsersPage() {
                     }}
                     items={roles}
                   >
-                    <SelectTrigger className='w-36'>
+                    <SelectTrigger className='w-full sm:w-36'>
                       <SelectValue placeholder='Select' />
                     </SelectTrigger>
                     <SelectContent align='end'>
@@ -156,6 +159,7 @@ export default function UsersPage() {
                       <Button
                         variant='ghost'
                         size='icon-sm'
+                        aria-label={`Actions for ${user.name}`}
                         className='group rounded-2xl hover:bg-muted data-open:bg-muted'
                       >
                         <MoreHorizontal
@@ -186,15 +190,18 @@ export default function UsersPage() {
         </h2>
         <ul role='list' className='mt-6 divide-y divide-border'>
           {pendingInvitations.map((user) => (
-            <li key={user.initials} className='flex items-center justify-between gap-x-6 py-2.5'>
-              <div className='flex items-center gap-x-4'>
+            <li
+              key={user.initials}
+              className='flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6 sm:py-2.5'
+            >
+              <div className='flex min-w-0 items-center gap-x-4'>
                 <DashboardAvatar seed={user.email} className='hidden size-9 sm:inline-flex' />
-                <div>
+                <div className='min-w-0 wrap-anywhere'>
                   <p className='text-sm font-medium text-foreground'>{user.email}</p>
                   <p className='text-xs text-muted-foreground'>Expires in {user.expires} days</p>
                 </div>
               </div>
-              <div className='flex items-center gap-2'>
+              <div className='flex min-w-0 shrink-0 items-center gap-2'>
                 <Select
                   value={invitationRoles[user.initials] ?? user.role}
                   onValueChange={(value) => {
@@ -206,7 +213,7 @@ export default function UsersPage() {
                   }}
                   items={roles}
                 >
-                  <SelectTrigger className='w-36'>
+                  <SelectTrigger className='w-full sm:w-36'>
                     <SelectValue placeholder='Select' />
                   </SelectTrigger>
                   <SelectContent align='end'>
@@ -228,6 +235,7 @@ export default function UsersPage() {
                       <Button
                         variant='ghost'
                         size='icon-sm'
+                        aria-label={`Actions for invitation to ${user.email}`}
                         className='group rounded-2xl hover:bg-muted data-open:bg-muted'
                       >
                         <MoreHorizontal

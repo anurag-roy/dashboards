@@ -204,6 +204,7 @@ export function DataTableFilter<TData, TValue>({
               <Input
                 disabled={!numberFilter.condition}
                 type='number'
+                inputMode='decimal'
                 placeholder='$0'
                 value={numberFilter.value?.[0] as string | number}
                 onChange={(e) => {
@@ -222,6 +223,7 @@ export function DataTableFilter<TData, TValue>({
                   <Input
                     disabled={!numberFilter.condition}
                     type='number'
+                    inputMode='decimal'
                     placeholder='$0'
                     value={numberFilter.value?.[1] as string | number}
                     onChange={(e) => {

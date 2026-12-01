@@ -148,6 +148,7 @@ export function FilterAmount({ minAmount, maxAmount, amountRange, transactions, 
         <div className='flex items-center gap-2'>
           <Input
             type='number'
+            inputMode='decimal'
             value={localRange[0]}
             onChange={(event) => {
               const nextMin = Number(event.target.value);
@@ -158,6 +159,7 @@ export function FilterAmount({ minAmount, maxAmount, amountRange, transactions, 
           <span className='text-xs font-medium text-muted-foreground'>to</span>
           <Input
             type='number'
+            inputMode='decimal'
             value={localRange[1]}
             onChange={(event) => {
               const nextMax = Number(event.target.value);
@@ -193,7 +195,7 @@ export function FilterAmount({ minAmount, maxAmount, amountRange, transactions, 
           <DrawerTrigger id='amount-filter' asChild>
             {trigger}
           </DrawerTrigger>
-          <DrawerContent className='max-h-[90svh]'>
+          <DrawerContent>
             <DrawerHeader className='text-left'>
               <DrawerTitle>Transaction Amount</DrawerTitle>
               <DrawerDescription>
@@ -201,7 +203,7 @@ export function FilterAmount({ minAmount, maxAmount, amountRange, transactions, 
                 {formatters.currency(maxAmount)}.
               </DrawerDescription>
             </DrawerHeader>
-            <div className='grid gap-4 overflow-y-auto px-4 pb-4'>{amountControls}</div>
+            <div className='grid gap-4 overflow-y-auto overscroll-y-contain px-4 pb-4'>{amountControls}</div>
             <DrawerFooter className='border-t border-border/70'>
               <Button
                 variant='secondary'

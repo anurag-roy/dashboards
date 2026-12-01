@@ -17,7 +17,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   return (
-    <div className='flex min-h-dvh items-center justify-center p-4 sm:p-6'>
+    <div className='flex min-h-(--app-content-height) items-center justify-center p-4 pt-[calc(1rem+var(--safe-area-top))] sm:p-6 sm:pt-[calc(1.5rem+var(--safe-area-top))]'>
       <Card className='w-full max-w-md rounded-3xl border-border/70 p-6 sm:p-8'>
         <div className='space-y-6'>
           <div className='space-y-4'>

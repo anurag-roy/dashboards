@@ -167,13 +167,13 @@ function AddApproverOverlay({ onInvite }: { onInvite: (approver: Approver) => vo
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-      <DrawerContent className='max-h-[90svh]'>
-        <form onSubmit={handleSubmit}>
+      <DrawerContent>
+        <form className='flex min-h-0 flex-col' onSubmit={handleSubmit}>
           <DrawerHeader className='text-left'>
             <DrawerTitle>Add approver</DrawerTitle>
             <DrawerDescription>Invite a teammate and assign their approval scope.</DrawerDescription>
           </DrawerHeader>
-          <div className='overflow-y-auto px-4 pb-4'>{fields}</div>
+          <div className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-4'>{fields}</div>
           <DrawerFooter className='border-t border-border/70'>
             <DrawerClose asChild>
               <Button type='button' variant='secondary'>

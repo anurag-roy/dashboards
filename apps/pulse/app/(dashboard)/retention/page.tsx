@@ -60,7 +60,7 @@ function CohortDetailsDialog({ cohort, cohortKey, onClose }: CohortDetailsDialog
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className='flex max-h-[min(calc(100vh-2rem),880px)] w-[calc(100vw-2rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-3xl border-border p-0 sm:max-w-3xl'
+        className='flex max-w-2xl flex-col gap-0 overflow-hidden rounded-3xl border-border p-0 [--dialog-max-height:880px] sm:max-w-3xl'
       >
         <DialogHeader className='flex-none gap-2 border-b border-border px-6 py-4'>
           <DialogClose
@@ -76,7 +76,7 @@ function CohortDetailsDialog({ cohort, cohortKey, onClose }: CohortDetailsDialog
           </DialogDescription>
         </DialogHeader>
 
-        <div className='flex-1 overflow-y-auto px-6 py-4'>
+        <div className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-6 py-4'>
           <div className='space-y-6'>
             <section>
               <h3 className='mb-3 font-medium text-foreground'>Activity Summary</h3>
@@ -238,7 +238,10 @@ export default function CohortRetentionPage() {
                           setSelectedCohortKey(cohortKey);
                         }}
                       >
-                        <Maximize2 className='absolute top-2.5 right-2 size-4 shrink-0 text-muted-foreground opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100' />
+                        <Maximize2
+                          aria-hidden='true'
+                          className='absolute top-2.5 right-2 size-4 shrink-0 text-muted-foreground opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100'
+                        />
                         <span className='block text-sm font-medium text-foreground'>{cohortKey}</span>
                         <span className='mt-0.5 block text-sm text-muted-foreground'>
                           {valueFormatter(cohortData.size)} customers

@@ -89,7 +89,7 @@ type Workspace = {
   tier: string;
 };
 
-const workspaces: Workspace[] = [
+const workspaces = [
   {
     name: 'Moon DB',
     tier: 'Pro workspace',
@@ -102,7 +102,7 @@ const workspaces: Workspace[] = [
     name: 'Sandbox Ops',
     tier: 'Developer workspace',
   },
-];
+] as const satisfies readonly Workspace[];
 
 const mobileResourceItems = [
   { name: 'Changelog', icon: ExternalLink },
@@ -139,6 +139,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'light'}
                 onClick={() => {
                   setTheme('light');
+                  onItemClick();
                 }}
               >
                 <Sun className='size-4 shrink-0' aria-hidden='true' />
@@ -151,6 +152,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'dark'}
                 onClick={() => {
                   setTheme('dark');
+                  onItemClick();
                 }}
               >
                 <Moon className='size-4 shrink-0' aria-hidden='true' />
@@ -163,6 +165,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'system'}
                 onClick={() => {
                   setTheme('system');
+                  onItemClick();
                 }}
               >
                 <Computer className='size-4 shrink-0' aria-hidden='true' />
@@ -210,8 +213,6 @@ function WorkspaceSwitcher({
   activeWorkspace: Workspace;
   onWorkspaceChange: (workspace: Workspace) => void;
 }) {
-  const { isMobile, setOpenMobile } = useSidebar();
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -231,23 +232,14 @@ function WorkspaceSwitcher({
             </div>
             <ChevronsUpDown className='ml-auto text-muted-foreground' aria-hidden='true' />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align='start' side={isMobile ? 'bottom' : 'right'} sideOffset={6} className='min-w-64'>
+          <DropdownMenuContent align='start' side='right' sideOffset={6} className='min-w-64'>
             <DropdownMenuGroup>
               <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
               {workspaces.map((workspace) => {
                 const isActive = workspace.name === activeWorkspace.name;
 
                 return (
-                  <DropdownMenuItem
-                    key={workspace.name}
-                    onClick={() => {
-                      onWorkspaceChange(workspace);
-                      if (isMobile) {
-                        setOpenMobile(false);
-                      }
-                    }}
-                    className='gap-3'
-                  >
+                  <DropdownMenuItem key={workspace.name} onClick={() => onWorkspaceChange(workspace)} className='gap-3'>
                     <DashboardAvatar seed={workspace.name} className='size-7' />
                     <div className='min-w-0 flex-1'>
                       <p className='truncate text-sm font-medium text-foreground'>{workspace.name}</p>
@@ -265,7 +257,7 @@ function WorkspaceSwitcher({
   );
 }
 
-function SidebarNavContent() {
+function SidebarNavContent({ activeWorkspace, onWorkspaceChange }: React.ComponentProps<typeof WorkspaceSwitcher>) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
 
@@ -317,6 +309,40 @@ function SidebarNavContent() {
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
+      {isMobile && (
+        <SidebarGroup>
+          <SidebarGroupLabel>Workspaces</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {workspaces.map((workspace) => {
+                const isActive = workspace.name === activeWorkspace.name;
+
+                return (
+                  <SidebarMenuItem key={workspace.name}>
+                    <SidebarMenuButton
+                      type='button'
+                      size='lg'
+                      isActive={isActive}
+                      aria-pressed={isActive}
+                      onClick={() => {
+                        onWorkspaceChange(workspace);
+                        handleItemClick();
+                      }}
+                    >
+                      <DashboardAvatar seed={workspace.name} className='size-7' />
+                      <div className='min-w-0 flex-1'>
+                        <p className='truncate font-medium'>{workspace.name}</p>
+                        <p className='truncate text-xs text-muted-foreground'>{workspace.tier}</p>
+                      </div>
+                      {isActive && <Check aria-hidden='true' />}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      )}
       <MobileSidebarUtilityGroups isMobile={isMobile} onItemClick={handleItemClick} />
     </>
   );
@@ -334,7 +360,7 @@ function BrandHeader({ compact = false }: { compact?: boolean }) {
 }
 
 export function Sidebar() {
-  const [activeWorkspace, setActiveWorkspace] = React.useState(workspaces[0]);
+  const [activeWorkspace, setActiveWorkspace] = React.useState<Workspace>(workspaces[0]);
 
   return (
     <SidebarPrimitive collapsible='icon'>
@@ -345,15 +371,13 @@ export function Sidebar() {
         <div className='px-1 md:hidden'>
           <BrandHeader />
         </div>
-        {activeWorkspace && (
-          <div className='px-1 group-data-[collapsible=icon]:px-0'>
-            <Separator className='my-1 bg-sidebar-border/70' />
-            <WorkspaceSwitcher activeWorkspace={activeWorkspace} onWorkspaceChange={setActiveWorkspace} />
-          </div>
-        )}
+        <div className='hidden px-1 group-data-[collapsible=icon]:px-0 md:block'>
+          <Separator className='my-1 bg-sidebar-border/70' />
+          <WorkspaceSwitcher activeWorkspace={activeWorkspace} onWorkspaceChange={setActiveWorkspace} />
+        </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarNavContent />
+        <SidebarNavContent activeWorkspace={activeWorkspace} onWorkspaceChange={setActiveWorkspace} />
       </SidebarContent>
       <SidebarFooter>
         <SidebarFooterTrigger />
@@ -376,16 +400,19 @@ export function Sidebar() {
 }
 
 export function MobileSidebarHeader() {
-  const { toggleSidebar } = useSidebar();
+  const { openMobile, toggleSidebar } = useSidebar();
 
   return (
-    <div className='sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 px-3 backdrop-blur supports-backdrop-filter:bg-background/80 sm:gap-x-6 sm:px-5 md:hidden'>
+    <div className='sticky top-0 z-40 flex h-(--mobile-header-height) shrink-0 items-center justify-between border-b border-border bg-background/95 px-3 pt-(--safe-area-top) backdrop-blur supports-backdrop-filter:bg-background/80 sm:gap-x-6 sm:px-5 md:hidden'>
       <BrandHeader compact />
       <Button
         type='button'
         variant='ghost'
-        aria-label='open sidebar'
-        className='group flex items-center rounded-2xl p-2.5 text-sm font-medium hover:bg-muted'
+        aria-label='Open sidebar'
+        aria-expanded={openMobile}
+        aria-haspopup='dialog'
+        size='icon'
+        className='size-11 rounded-2xl'
         onClick={toggleSidebar}
       >
         <Menu className='size-6 shrink-0 sm:size-5' aria-hidden='true' />

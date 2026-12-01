@@ -15,7 +15,7 @@ export function TableBulkEditor<TData>({ table, rowSelection }: DataTableBulkEdi
   }
 
   return (
-    <div className='pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4'>
+    <div className='pointer-events-none fixed inset-x-0 bottom-[calc(1.5rem+var(--safe-area-bottom))] z-50 flex justify-center px-4'>
       <div className='pointer-events-auto flex items-center gap-2 rounded-3xl border border-border bg-card px-2 py-2 shadow-lg ring-1 ring-foreground/5 dark:ring-foreground/10'>
         <span className='px-2 text-sm text-foreground tabular-nums'>{selectedCount} selected</span>
         <Button variant='ghost' size='sm'>

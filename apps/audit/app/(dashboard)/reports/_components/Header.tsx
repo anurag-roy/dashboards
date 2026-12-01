@@ -39,7 +39,7 @@ export default function Header({
   return (
     <section
       aria-labelledby='reports-title'
-      className='sticky top-16 z-30 -mx-4 border-b border-border/70 bg-background/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10'
+      className='z-30 -mx-4 border-b border-border/70 bg-background/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 lg:sticky lg:top-(--safe-area-top) lg:-mx-10 lg:px-10'
     >
       <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
         <div className='space-y-1'>

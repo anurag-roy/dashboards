@@ -3,6 +3,18 @@
 import { useTheme } from 'next-themes';
 import { Toaster as Sonner, toast, type ToasterProps } from 'sonner';
 
+function safeAreaOffset(offset: number) {
+  return {
+    top: `calc(${offset}px + var(--safe-area-top, 0px))`,
+    right: `calc(${offset}px + var(--safe-area-right, 0px))`,
+    bottom: `calc(${offset}px + var(--safe-area-bottom, 0px))`,
+    left: `calc(${offset}px + var(--safe-area-left, 0px))`,
+  };
+}
+
+const desktopOffset = safeAreaOffset(24);
+const mobileOffset = safeAreaOffset(16);
+
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme();
 
@@ -10,6 +22,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps['theme']}
       className='toaster group'
+      offset={desktopOffset}
+      mobileOffset={mobileOffset}
       style={
         {
           '--normal-bg': 'var(--popover)',

@@ -2,10 +2,30 @@
 
 import * as React from 'react';
 import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes';
+import { themeColors } from '@workspace/ui/lib/mobile-viewport';
 
-function ThemeProvider({ children, ...props }: React.ComponentProps<typeof NextThemesProvider>) {
+function ThemeColor() {
+  const { resolvedTheme } = useTheme();
+
+  React.useEffect(() => {
+    if (resolvedTheme !== 'light' && resolvedTheme !== 'dark') return;
+
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = themeColors[resolvedTheme];
+    }
+  }, [resolvedTheme]);
+
+  return null;
+}
+
+function ThemeProvider({
+  children,
+  syncThemeColor = false,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider> & { syncThemeColor?: boolean }) {
   return (
     <NextThemesProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange {...props}>
+      {syncThemeColor && <ThemeColor />}
       {children}
     </NextThemesProvider>
   );

@@ -7,7 +7,7 @@ import { siteConfig } from './siteConfig';
 
 export default function NotFound() {
   return (
-    <div className='flex h-screen flex-col items-center justify-center bg-background px-4 text-center'>
+    <div className='flex min-h-(--app-content-height) flex-col items-center justify-center bg-background px-4 pt-[calc(1rem+var(--safe-area-top))] pb-4 text-center'>
       <Link
         href={siteConfig.baseLinks.overview}
         className='inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary'

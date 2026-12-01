@@ -11,7 +11,9 @@ export default function DashboardLayout({
       <Sidebar />
       <SidebarInset>
         <MobileSidebarHeader />
-        <div className='mx-auto w-full max-w-7xl p-4 sm:px-6 sm:py-8 lg:px-10 lg:py-7'>{children}</div>
+        <div className='mx-auto w-full max-w-7xl p-4 sm:px-6 sm:py-8 md:mt-(--safe-area-top) lg:px-10 lg:py-7'>
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

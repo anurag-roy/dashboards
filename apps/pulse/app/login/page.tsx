@@ -28,7 +28,7 @@ function GoogleIcon({ className }: { className?: string }) {
 
 export default function LoginPage() {
   return (
-    <div className='flex min-h-screen flex-col items-center justify-center bg-background px-4 py-28 lg:px-6'>
+    <div className='flex min-h-(--app-content-height) flex-col items-center justify-center overflow-x-clip bg-background px-4 pt-[calc(3rem+var(--safe-area-top))] pb-12 sm:pt-[calc(7rem+var(--safe-area-top))] sm:pb-28 lg:px-6'>
       <div className='relative sm:mx-auto sm:w-full sm:max-w-sm'>
         <div
           className='pointer-events-none absolute -top-[25%] left-1/2 -translate-x-1/2 opacity-60 select-none dark:opacity-90'

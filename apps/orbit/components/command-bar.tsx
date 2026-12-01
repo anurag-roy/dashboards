@@ -29,7 +29,7 @@ const CommandBar = ({
       <PopoverAnchor
         aria-hidden='true'
         tabIndex={-1}
-        className={cn('fixed inset-x-0 bottom-8 mx-auto flex w-fit items-center')}
+        className={cn('fixed inset-x-0 bottom-[calc(2rem+var(--safe-area-bottom))] mx-auto flex w-fit items-center')}
       />
       <PopoverContent
         side='top'

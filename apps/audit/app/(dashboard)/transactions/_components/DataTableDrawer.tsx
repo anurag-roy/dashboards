@@ -189,7 +189,7 @@ function DrawerFormContent({
   return (
     <div
       ref={scrollRef}
-      className='min-h-0 flex-1 overflow-y-auto'
+      className='min-h-0 flex-1 overflow-y-auto overscroll-y-contain'
       onFocusCapture={(event) => keepFocusedFieldVisible(event, scrollRef)}
     >
       <div
@@ -527,7 +527,7 @@ export function DataTableDrawer({ row, open, onOpenChange }: DataTableDrawerProp
   if (!isDesktop) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={false}>
-        <DrawerContent className='data-[vaul-drawer-direction=bottom]:max-h-[90svh]'>
+        <DrawerContent>
           <DrawerHeader className='shrink-0'>
             <DrawerTitle>
               {transaction ? `Transaction ${transaction.transaction_id}` : 'Transaction details'}
@@ -553,7 +553,7 @@ export function DataTableDrawer({ row, open, onOpenChange }: DataTableDrawerProp
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side='right'
-        className='overflow-hidden p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-[min(53vw,38.5rem)] data-[side=right]:lg:max-w-[min(38vw,38.5rem)]'
+        className='overflow-hidden data-[side=right]:w-full data-[side=right]:sm:max-w-[min(53vw,38.5rem)] data-[side=right]:lg:max-w-[min(38vw,38.5rem)]'
       >
         <SheetHeader className='shrink-0 border-b border-border/70'>
           <SheetTitle>{transaction ? `Transaction ${transaction.transaction_id}` : 'Transaction details'}</SheetTitle>

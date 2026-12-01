@@ -76,6 +76,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'light'}
                 onClick={() => {
                   setTheme('light');
+                  onItemClick();
                 }}
               >
                 <Sun className='size-4 shrink-0' aria-hidden='true' />
@@ -88,6 +89,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'dark'}
                 onClick={() => {
                   setTheme('dark');
+                  onItemClick();
                 }}
               >
                 <Moon className='size-4 shrink-0' aria-hidden='true' />
@@ -100,6 +102,7 @@ function MobileSidebarUtilityGroups({ isMobile, onItemClick }: MobileSidebarUtil
                 isActive={mounted && theme === 'system'}
                 onClick={() => {
                   setTheme('system');
+                  onItemClick();
                 }}
               >
                 <Computer className='size-4 shrink-0' aria-hidden='true' />
@@ -255,10 +258,10 @@ export function Sidebar() {
 }
 
 export function MobileSidebarHeader() {
-  const { toggleSidebar } = useSidebar();
+  const { openMobile, toggleSidebar } = useSidebar();
 
   return (
-    <div className='sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:gap-x-6 sm:px-5 md:hidden'>
+    <div className='sticky top-0 z-40 flex h-(--mobile-header-height) shrink-0 items-center justify-between border-b border-border bg-background/95 px-3 pt-(--safe-area-top) backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:gap-x-6 sm:px-5 md:hidden'>
       <div className='flex min-w-0 items-center gap-2.5'>
         <AppLogo iconClassName='size-7' />
         <div className='min-w-0'>
@@ -268,8 +271,11 @@ export function MobileSidebarHeader() {
       <Button
         type='button'
         variant='ghost'
-        aria-label='open sidebar'
-        className='group flex items-center rounded-2xl p-2.5 text-sm font-medium hover:bg-muted'
+        aria-label='Open sidebar'
+        aria-expanded={openMobile}
+        aria-haspopup='dialog'
+        size='icon'
+        className='size-11 rounded-2xl'
         onClick={toggleSidebar}
       >
         <Menu className='size-6 shrink-0 sm:size-5' aria-hidden='true' />

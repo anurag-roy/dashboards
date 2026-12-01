@@ -69,6 +69,8 @@ export function DataTable({ data, pageSize = 12, onEditClick }: DataTableProps) 
     <>
       <div className='flex w-full flex-col gap-3 sm:w-fit sm:flex-row sm:items-center'>
         <Input
+          type='search'
+          enterKeyHint='search'
           placeholder='Search by merchant...'
           value={(table.getColumn('merchant')?.getFilterValue() as string) ?? ''}
           onChange={(event) => table.getColumn('merchant')?.setFilterValue(event.target.value)}

@@ -3,6 +3,13 @@
 @import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 @source '../../../apps/**/*.{ts,tsx}';
 @source '../../../components/**/*.{ts,tsx}';
 @source '../**/*.{ts,tsx}';
@@ -218,5 +225,54 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  .mobile-app {
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-viewport-width: calc(100dvw - var(--safe-area-left) - var(--safe-area-right));
+    --safe-viewport-height: calc(100dvh - var(--safe-area-top) - var(--safe-area-bottom));
+    --app-content-height: calc(100dvh - var(--safe-area-bottom));
+    --mobile-header-height: calc(4rem + var(--safe-area-top));
+
+    background-color: var(--background);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .mobile-app > body {
+    padding-right: var(--safe-area-right);
+    padding-bottom: var(--safe-area-bottom);
+    padding-left: var(--safe-area-left);
+  }
+
+  .mobile-app,
+  .mobile-app > body {
+    overscroll-behavior-y: none;
+  }
+
+  .mobile-app :where(button, a[href], summary, [role='button'], [role='tab'], [role='menuitem']) {
+    touch-action: manipulation;
+  }
+
+  .mobile-app :where(button, summary, [role='button'], [role='tab'], [role='menuitem'], a[data-slot]) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .mobile-app :where(button, a[href], summary, [role='button'], [role='tab'], [role='menuitem']):active {
+      opacity: 0.8;
+    }
+  }
+}
+
+@media (any-pointer: coarse) {
+  /* Keep iOS from zooming when a compact field receives focus, including in landscape. */
+  .mobile-app :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), textarea, select) {
+    font-size: max(16px, 1rem);
   }
 }
