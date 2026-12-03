@@ -7,12 +7,11 @@ import { Button as SiteButton } from '@workspace/ui/components/button';
 
 import { productOrder, products, type Product } from './products';
 import type { Act, Script } from './stageshow/act';
+import { Chart } from './stageshow/chart';
 import { Badge } from './stageshow/controls/Badge';
 import { Button } from './stageshow/controls/Button';
 import { Card } from './stageshow/parts/Card';
-import { Meter } from './stageshow/parts/Meter';
 import { Row } from './stageshow/parts/Row';
-import type { Rect } from './stageshow/measure';
 import { Phone } from './stageshow/phone';
 import { Stage } from './stageshow/stage';
 import { Window } from './stageshow/window';
@@ -30,6 +29,13 @@ const desktop: ResponsiveState = { layout: 'desktop' };
 const phone: ResponsiveState = { layout: 'phone' };
 const firstTheme: ThemeState = { product: 'orbit' };
 const lastTheme: ThemeState = { product: 'nova' };
+const currentWorkspaces = [64, 77, 72, 86, 79, 94, 90, 101, 96, 111, 103, 119, 113, 128];
+const previousWorkspaces = [49, 55, 50, 67, 61, 72, 80, 70, 84, 91, 85, 99, 97, 114];
+const workspaceChartMax = 140;
+const workspaceChartSizes = {
+  wide: { width: 388, height: 70 },
+  compact: { width: 300, height: 58 },
+};
 
 export const featureTransactions = [
   { name: 'Central Rail', type: 'Travel', amount: '$84.00', status: 'Approved', tone: 'success' },
@@ -126,14 +132,14 @@ export function ThemePreview() {
   return (
     <FeatureStage
       label='Shared components'
-      description='The same report controls and usage card adopt the Orbit, Audit, Pulse, and Nova palettes.'
+      description='A report compares active workspaces over two weeks. Its chart, badge, and controls adopt the Orbit, Audit, Pulse, and Nova palettes.'
       kind='themes'
       width={464}
       initial={firstTheme}
       poster={lastTheme}
       sequence={cycleThemes}
     >
-      {({ product }) => (
+      {({ product }, compact) => (
         <div className='feature-theme-stack' data-product={product}>
           <div className='feature-theme-tabs'>
             {productOrder.map((item) => (
@@ -142,23 +148,49 @@ export function ThemePreview() {
               </span>
             ))}
           </div>
-          <Card pad='large' gap={14} className='feature-theme-card'>
-            <div className='feature-theme-heading'>
-              <strong>Usage report</strong>
-              <Button variant='tertiary' size='small' trailingIcon={<ChevronDownIcon />}>
-                Last 30 days
-              </Button>
-            </div>
-            <div className='feature-theme-metric'>
-              <div>
-                <span>Active workspaces</span>
-                <strong>128</strong>
+          <Card pad='small' gap={8} className='feature-theme-card'>
+            <div className='feature-theme-summary'>
+              <div className='feature-theme-heading'>
+                <strong>Usage report</strong>
+                <Button variant='tertiary' size='small' trailingIcon={<ChevronDownIcon />}>
+                  Last 14 days
+                </Button>
               </div>
-              <Badge tone='accent'>+12%</Badge>
+              <div className='feature-theme-metric'>
+                <div>
+                  <strong>128</strong>
+                  <span>Active workspaces</span>
+                </div>
+                <Badge tone='accent'>+12%</Badge>
+              </div>
             </div>
-            <Meter value={0.71} />
+            <div className='feature-theme-trend'>
+              <div className='feature-theme-plot'>
+                <Chart
+                  className='feature-theme-previous'
+                  data={previousWorkspaces}
+                  {...workspaceChartSizes[compact ? 'compact' : 'wide']}
+                  max={workspaceChartMax}
+                  area={false}
+                  dot={false}
+                />
+                <Chart
+                  className='feature-theme-current'
+                  data={currentWorkspaces}
+                  {...workspaceChartSizes[compact ? 'compact' : 'wide']}
+                  max={workspaceChartMax}
+                />
+              </div>
+              <div className='feature-theme-axis'>
+                <span>May 2</span>
+                <span>May 15</span>
+              </div>
+            </div>
             <div className='feature-theme-action'>
-              <span>Monthly usage</span>
+              <div className='feature-theme-legend'>
+                <span>This period</span>
+                <span>Previous</span>
+              </div>
               <Button variant='primary' size='small'>
                 View report
               </Button>
@@ -187,7 +219,7 @@ export function FeatureStage<State extends object>({
   initial: State;
   poster: State;
   sequence: Script<State>;
-  children: (state: State, compact: boolean, rect: (name: string) => Rect) => ReactNode;
+  children: (state: State, compact: boolean) => ReactNode;
 }) {
   const [playing, setPlaying] = useState(true);
 
@@ -222,7 +254,7 @@ export function FeatureStage<State extends object>({
             tokens={featureTokens}
             fill
           >
-            {(state, rect, layout) => children(state, layout === 'compact', rect)}
+            {(state, _rect, layout) => children(state, layout === 'compact')}
           </Stage>
         </div>
       </div>

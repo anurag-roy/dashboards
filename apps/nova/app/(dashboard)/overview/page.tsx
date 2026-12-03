@@ -147,7 +147,7 @@ function IncidentIcon({ status }: { status: GatewayIncident['status'] }) {
 
 function IncidentRow({ incident }: { incident: GatewayIncident }) {
   return (
-    <div className='flex gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0'>
+    <div className='flex gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 xl:border-b-0 xl:px-5 xl:py-0 xl:first:pl-0 xl:last:pr-0'>
       <div className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-muted'>
         <IncidentIcon status={incident.status} />
       </div>
@@ -316,7 +316,7 @@ export default function OverviewPage() {
               </Link>
             </CardAction>
           </CardHeader>
-          <CardContent>
+          <CardContent className='mt-auto'>
             <ChartContainer
               config={trafficChartConfig}
               className='aspect-auto h-72 w-full'
@@ -422,58 +422,56 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-        <div className='flex flex-col gap-6'>
-          <Card className='rounded-3xl shadow-sm'>
-            <CardHeader>
-              <CardTitle>Monthly budget</CardTitle>
-              <CardDescription>Gateway spend across every provider and project.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className='flex items-end justify-between gap-4'>
-                <div>
-                  <p className='text-2xl font-semibold text-foreground tabular-nums'>
-                    {formatters.currency(budget.spent)}
-                  </p>
-                  <p className='mt-1 text-xs text-muted-foreground'>of {formatters.currency(budget.limit)} budget</p>
-                </div>
-                <InsightBadge variant={budget.projected > budget.limit ? 'error' : 'warning'}>
-                  {formatters.currency(budget.projected)} projected
-                </InsightBadge>
+        <Card className='rounded-3xl shadow-sm'>
+          <CardHeader>
+            <CardTitle>Monthly budget</CardTitle>
+            <CardDescription>Gateway spend across every provider and project.</CardDescription>
+          </CardHeader>
+          <CardContent className='xl:flex xl:flex-1 xl:flex-col'>
+            <div className='flex items-end justify-between gap-4'>
+              <div>
+                <p className='text-2xl font-semibold text-foreground tabular-nums'>
+                  {formatters.currency(budget.spent)}
+                </p>
+                <p className='mt-1 text-xs text-muted-foreground'>of {formatters.currency(budget.limit)} budget</p>
               </div>
-              <ProgressBar
-                value={budget.utilization}
-                variant={budget.utilization >= 80 ? 'error' : 'warning'}
-                className='mt-4'
-              />
-              <div className='mt-5 flex flex-col gap-3'>
-                {budget.projects.map((project) => (
-                  <div key={project.name} className='flex items-center justify-between gap-3 text-sm'>
-                    <div className='flex min-w-0 items-center gap-2'>
-                      <span className='size-1.5 shrink-0 rounded-full bg-primary' aria-hidden='true' />
-                      <span className='truncate text-muted-foreground'>{project.name}</span>
-                    </div>
-                    <span className='shrink-0 text-foreground tabular-nums'>{formatters.currency(project.spend)}</span>
+              <InsightBadge variant={budget.projected > budget.limit ? 'error' : 'warning'}>
+                {formatters.currency(budget.projected)} projected
+              </InsightBadge>
+            </div>
+            <ProgressBar
+              value={budget.utilization}
+              variant={budget.utilization >= 80 ? 'error' : 'warning'}
+              className='mt-4'
+            />
+            <div className='mt-5 flex flex-col gap-3 xl:grow xl:justify-between'>
+              {budget.projects.map((project) => (
+                <div key={project.name} className='flex items-center justify-between gap-3 text-sm'>
+                  <div className='flex min-w-0 items-center gap-2'>
+                    <span className='size-1.5 shrink-0 rounded-full bg-primary' aria-hidden='true' />
+                    <span className='truncate text-muted-foreground'>{project.name}</span>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className='rounded-3xl shadow-sm'>
-            <CardHeader>
-              <CardTitle>Incidents</CardTitle>
-              <CardDescription>Provider events affecting routing decisions.</CardDescription>
-              <CardAction>
-                <InsightBadge variant='warning'>1 active</InsightBadge>
-              </CardAction>
-            </CardHeader>
-            <CardContent>
-              {gatewayIncidents.map((incident) => (
-                <IncidentRow key={incident.id} incident={incident} />
+                  <span className='shrink-0 text-foreground tabular-nums'>{formatters.currency(project.spend)}</span>
+                </div>
               ))}
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className='rounded-3xl shadow-sm xl:col-span-3'>
+          <CardHeader>
+            <CardTitle>Incidents</CardTitle>
+            <CardDescription>Provider events affecting routing decisions.</CardDescription>
+            <CardAction>
+              <InsightBadge variant='warning'>1 active</InsightBadge>
+            </CardAction>
+          </CardHeader>
+          <CardContent className='xl:grid xl:grid-cols-3 xl:divide-x xl:divide-border'>
+            {gatewayIncidents.map((incident) => (
+              <IncidentRow key={incident.id} incident={incident} />
+            ))}
+          </CardContent>
+        </Card>
       </div>
 
       <div className='mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-border bg-muted/40 p-4 sm:grid-cols-3'>

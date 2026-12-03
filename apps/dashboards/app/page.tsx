@@ -78,7 +78,7 @@ export default function Home() {
             <article className='showcase-feature'>
               <div className='showcase-feature-copy'>
                 <h3>Modern tech stack</h3>
-                <p>See how the app framework, interface components, charts, and tables fit together.</p>
+                <p>The frameworks and libraries shared by all four templates.</p>
               </div>
               <StackPreview />
             </article>

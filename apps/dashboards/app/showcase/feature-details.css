@@ -25,168 +25,77 @@
     --ss-accent-soft: color-mix(in oklch, var(--detail-accent) 15%, var(--ss-surface));
   }
 
-  & .stack-map {
-    position: absolute;
-    inset: 0;
-  }
-
-  & .stack-board {
+  & .stack-logo-grid {
     position: absolute;
     inset: 26px;
-    grid-template-rows: auto 1fr;
-    gap: 48px;
-    background-image: radial-gradient(
-      color-mix(in oklch, var(--detail-accent) 15%, var(--ss-surface)) 1px,
-      transparent 1px
-    );
-    background-size: 16px 16px;
-    box-shadow: var(--ss-shadow-hero);
-  }
-
-  & [data-layout='compact'] .stack-board {
-    inset: 18px;
-    gap: 43px;
-  }
-
-  & .stack-framework {
-    display: flex;
-    align-items: center;
-    justify-self: center;
-    gap: 12px;
-  }
-
-  & .stack-framework strong {
-    display: block;
-    font-size: 16px;
-    letter-spacing: -0.035em;
-  }
-
-  & .stack-framework > div > span {
-    display: block;
-    margin-top: 2px;
-    color: var(--ss-text);
-  }
-
-  & .stack-icon {
     display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    flex: none;
-    border-radius: 9px;
-    background: var(--ss-accent-soft);
-    color: var(--detail-accent);
-    transition:
-      background-color 300ms ease,
-      color 300ms ease;
-  }
-
-  & .stack-icon svg {
-    width: 18px;
-    height: 18px;
-    stroke-width: 1.75;
-  }
-
-  & .stack-leaves {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  & .stack-group {
-    display: grid;
-    align-content: start;
-    gap: 9px;
-    min-width: 0;
-  }
-
-  & .stack-group-heading {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 13px;
-  }
-
-  & .stack-group .stack-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-  }
-
-  & .stack-group .stack-icon svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  & .stack-tools {
-    display: grid;
-    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
     padding: 0;
+    border: 1px solid var(--ss-line);
+    border-radius: 16px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
     list-style: none;
+  }
+
+  & [data-layout='compact'] .stack-logo-grid {
+    inset: 18px;
+  }
+
+  & .stack-logo-grid li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 10px 4px;
     color: var(--ss-text-strong);
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 570;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 420ms ease-out;
   }
 
-  & .stack-tools li {
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: var(--muted);
-    transition: background-color 300ms ease-out;
+  & .stack-logo-grid li:not(:nth-child(3n)) {
+    border-inline-end: 1px solid var(--ss-line);
   }
 
-  & .stack-traces {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+  & .stack-logo-grid li:nth-child(-n + 3) {
+    border-block-end: 1px solid var(--ss-line);
   }
 
-  & .stack-traces path {
-    fill: none;
-    stroke-width: 1.5px;
-  }
-
-  & .stack-trace-base {
-    stroke: color-mix(in oklch, var(--detail-accent) 42%, var(--feature-ground));
-    transition: stroke 280ms ease-out;
-  }
-
-  & [data-phase='connected'] .stack-trace-base {
-    stroke: color-mix(in oklch, var(--detail-accent) 78%, var(--feature-ground));
-  }
-
-  & .stack-traces circle {
-    fill: var(--detail-accent);
-    opacity: 0.45;
-    transition: opacity 280ms;
-  }
-
-  & .stack-trace-signal {
-    stroke: var(--detail-accent);
-    stroke-width: 2.5px;
-    stroke-dasharray: 16 84;
-    stroke-dashoffset: 100;
-    stroke-linecap: round;
-    opacity: 0;
-  }
-
-  & [data-phase='interface'] [data-route='interface'] .stack-trace-signal,
-  & [data-phase='data'] [data-route='data'] .stack-trace-signal {
-    animation: stack-packet 1.12s cubic-bezier(0.25, 0.66, 0.45, 1) both;
-  }
-
-  & [data-phase='connected'] .stack-traces circle,
-  & [data-phase='interface'] [data-route='interface'] circle,
-  & [data-phase='data'] [data-route='data'] circle {
-    opacity: 1;
-  }
-
-  & [data-phase='connected'] .stack-tools li,
-  & [data-phase='interface'] [data-target='interface'] .stack-tools li,
-  & [data-phase='data'] [data-target='data'] .stack-tools li {
+  & .stack-logo-grid li[data-active] {
     background-color: var(--ss-accent-soft);
+  }
+
+  & .stack-logo-mark {
+    display: grid;
+    width: 48px;
+    height: 46px;
+    place-items: center;
+  }
+
+  & .stack-logo-mark img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  & .stack-logo-mark[data-technology='base-ui'] img {
+    width: 35px;
+    height: 35px;
+  }
+
+  & .stack-logo-mark[data-technology='recharts'] {
+    width: min(88px, 100%);
+  }
+
+  & .stack-logo-mark[data-technology='recharts'] img {
+    width: 100%;
   }
 
   & .polish-window {
@@ -309,21 +218,4 @@
 
 .dark .feature-preview .polish-filter[data-variant='primary'] {
   color: var(--background);
-}
-
-@keyframes stack-packet {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 120;
-  }
-  20% {
-    opacity: 1;
-  }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
 }

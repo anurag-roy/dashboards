@@ -5,6 +5,7 @@ import '@workspace/ui/globals.css';
 import { siteConfig } from '@/app/siteConfig';
 import { ThemeProvider, ThemeHotkey } from '@workspace/ui/components/theme-provider';
 import { TooltipProvider } from '@workspace/ui/components/tooltip';
+import { Toaster } from '@workspace/ui/components/sonner';
 import { cn } from '@workspace/ui/lib/utils';
 import { mobileViewport } from '@workspace/ui/lib/mobile-viewport';
 
@@ -70,6 +71,7 @@ export default function RootLayout({
         <ThemeProvider syncThemeColor>
           <ThemeHotkey />
           <TooltipProvider delay={0}>{children}</TooltipProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

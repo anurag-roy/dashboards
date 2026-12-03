@@ -49,10 +49,10 @@ export function DataTable({ columns, data, onRowClick }: DataTableProps) {
   });
 
   return (
-    <div className='space-y-3'>
+    <div className='@container'>
       {/* Desktop table */}
-      <div className='hidden md:block'>
-        <div className='relative overflow-hidden overflow-x-auto rounded-3xl border border-border shadow-sm'>
+      <div className='hidden @min-[50rem]:block'>
+        <div className='overflow-hidden rounded-3xl border border-border shadow-sm'>
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -61,7 +61,7 @@ export function DataTable({ columns, data, onRowClick }: DataTableProps) {
                     <TableHead
                       key={header.id}
                       className={cn(
-                        'whitespace-nowrap text-muted-foreground',
+                        'px-2 text-muted-foreground first:pl-3 last:pr-3',
                         (header.column.columnDef.meta as { className?: string } | undefined)?.className
                       )}
                     >
@@ -80,7 +80,7 @@ export function DataTable({ columns, data, onRowClick }: DataTableProps) {
                     className='cursor-pointer transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none'
                     onClick={() => onRowClick(row.original)}
                     onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
+                      if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
                         event.preventDefault();
                         onRowClick(row.original);
                       }
@@ -90,7 +90,7 @@ export function DataTable({ columns, data, onRowClick }: DataTableProps) {
                       <TableCell
                         key={cell.id}
                         className={cn(
-                          'whitespace-nowrap',
+                          'px-2 first:pl-3 last:pr-3',
                           (cell.column.columnDef.meta as { className?: string } | undefined)?.className
                         )}
                       >
@@ -114,8 +114,10 @@ export function DataTable({ columns, data, onRowClick }: DataTableProps) {
         </div>
       </div>
 
-      {/* Mobile card list */}
-      <MobileTraceList table={table} onRowClick={onRowClick} />
+      {/* Cards when the table has less room */}
+      <div className='@min-[50rem]:hidden'>
+        <MobileTraceList table={table} onRowClick={onRowClick} />
+      </div>
     </div>
   );
 }

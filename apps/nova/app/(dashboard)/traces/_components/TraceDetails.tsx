@@ -11,6 +11,7 @@ import {
   DrawerClose,
 } from '@workspace/ui/components/drawer';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@workspace/ui/components/dialog';
+import { ScrollArea } from '@workspace/ui/components/scroll-area';
 import { Separator } from '@workspace/ui/components/separator';
 import { Database, X } from 'lucide-react';
 import { Button } from '@workspace/ui/components/button';
@@ -121,7 +122,7 @@ function TraceContent({ trace }: { trace: Trace }) {
   const promptPct = totalTokens > 0 ? Math.round((trace.promptTokens / totalTokens) * 100) : 0;
 
   return (
-    <div className='overflow-y-auto overscroll-y-contain px-4 pb-6 md:overflow-visible md:px-0 md:pb-0'>
+    <div className='wrap-anywhere'>
       <div className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
         <MetaItem label='Project' value={trace.project} />
         <MetaItem label='Environment' value={trace.environment} />
@@ -167,7 +168,7 @@ function TraceContent({ trace }: { trace: Trace }) {
           <p className='text-sm font-medium text-foreground'>Completion</p>
           <CopyButton value={trace.completion} />
         </div>
-        <div className='mt-2 overflow-x-auto rounded-2xl bg-muted/50 p-4 text-sm text-foreground'>
+        <div className='mt-2 rounded-2xl bg-muted/50 p-4 text-sm text-foreground'>
           <pre className='font-sans whitespace-pre-wrap'>{trace.completion}</pre>
         </div>
       </div>
@@ -214,8 +215,8 @@ export function TraceDetails({ trace, open, onOpenChange }: TraceDetailsProps) {
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className='max-w-3xl [--dialog-max-height:85dvh] sm:max-w-3xl'>
-          <DialogHeader>
+        <DialogContent className='flex flex-col gap-0 overflow-hidden p-0 [--dialog-max-height:85dvh] sm:max-w-3xl'>
+          <DialogHeader className='shrink-0 border-b border-border px-6 pt-6 pb-4'>
             <div className='flex flex-wrap items-center gap-3 pr-8'>
               <div className='flex items-center gap-1.5'>
                 <DialogTitle className='font-mono text-sm'>{trace.traceId}</DialogTitle>
@@ -231,7 +232,11 @@ export function TraceDetails({ trace, open, onOpenChange }: TraceDetailsProps) {
             </div>
             <DialogDescription className='sr-only'>Trace details for {trace.traceId}</DialogDescription>
           </DialogHeader>
-          <TraceContent trace={trace} />
+          <ScrollArea className='flex min-h-0 flex-col **:data-[slot=scroll-area-scrollbar]:right-1 **:data-[slot=scroll-area-scrollbar]:w-1.5 **:data-[slot=scroll-area-viewport]:min-h-0 **:data-[slot=scroll-area-viewport]:overscroll-y-contain'>
+            <div className='p-6'>
+              <TraceContent trace={trace} />
+            </div>
+          </ScrollArea>
         </DialogContent>
       </Dialog>
     );
@@ -259,7 +264,9 @@ export function TraceDetails({ trace, open, onOpenChange }: TraceDetailsProps) {
           </DrawerClose>
         </DrawerHeader>
         <DrawerDescription className='sr-only'>Trace details for {trace.traceId}</DrawerDescription>
-        <TraceContent trace={trace} />
+        <div className='overflow-y-auto overscroll-y-contain px-4 pb-6'>
+          <TraceContent trace={trace} />
+        </div>
       </DrawerContent>
     </Drawer>
   );

@@ -3,15 +3,6 @@
 import * as React from 'react';
 import { Badge } from '@workspace/ui/components/badge';
 import { Card, CardHeader, CardContent, CardFooter } from '@workspace/ui/components/card';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@workspace/ui/components/dropdown-menu';
-import { Button } from '@workspace/ui/components/button';
-import { MoreHorizontal, Copy, Eye } from 'lucide-react';
 import type { Table } from '@tanstack/react-table';
 
 import type { Trace } from '@/lib/data/traces';
@@ -20,6 +11,7 @@ import { formatters, relativeTime } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { ProviderLogo } from '@/components/ProviderLogo';
 import { RouteOutcomeBadge } from './RouteOutcomeBadge';
+import { TraceRowActions } from './TraceRowActions';
 
 const BATCH_SIZE = 15;
 
@@ -57,7 +49,7 @@ export function MobileTraceList({ table, onRowClick }: MobileTraceListProps) {
   const hasMore = visibleCount < allRows.length;
 
   return (
-    <div className='space-y-3 md:hidden'>
+    <div className='flex flex-col gap-3'>
       {visible.length > 0 ? (
         visible.map((row) => {
           const trace = row.original;
@@ -70,7 +62,7 @@ export function MobileTraceList({ table, onRowClick }: MobileTraceListProps) {
               className='cursor-pointer rounded-2xl shadow-sm transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
               onClick={() => onRowClick(trace)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
+                if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
                   event.preventDefault();
                   onRowClick(trace);
                 }
@@ -81,37 +73,7 @@ export function MobileTraceList({ table, onRowClick }: MobileTraceListProps) {
                   <ProviderLogo providerId={model?.providerId ?? 'openai'} size={14} />
                   <span className='text-sm font-medium text-foreground'>{model?.name}</span>
                 </div>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button
-                        variant='ghost'
-                        size='icon'
-                        className='size-8 data-[state=open]:bg-muted'
-                        onClick={(event) => event.stopPropagation()}
-                      >
-                        <MoreHorizontal />
-                        <span className='sr-only'>Open menu</span>
-                      </Button>
-                    }
-                  />
-                  <DropdownMenuContent align='end' className='w-[160px]' onClick={(event) => event.stopPropagation()}>
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem onClick={() => onRowClick(trace)}>
-                        <Eye />
-                        View details
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          navigator.clipboard.writeText(trace.traceId);
-                        }}
-                      >
-                        <Copy />
-                        Copy trace ID
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <TraceRowActions traceId={trace.traceId} onViewDetails={() => onRowClick(trace)} />
               </CardHeader>
               <CardContent className='flex flex-col gap-3'>
                 <div className='flex items-center gap-2'>
